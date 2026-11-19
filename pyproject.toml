@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mrap"
+version = "1.0.0"
+description = "Dual-view mammography subtype classification with Mammogram Region Attention Pooling (MRAP)"
+readme = "README.md"
+requires-python = ">=3.11"
+# exact versions: requirements.txt / environment.yml
+
+[tool.setuptools.packages.find]
+where = ["src"]

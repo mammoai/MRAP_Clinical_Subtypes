@@ -1,0 +1,82 @@
+# bra__dinov3sp__1024x2048__att__sb: a dual-view recipe from the article (1024x2048 is the article's image size).
+# Set train_file, val_file and data_pair (image and ROI-mask folders); see data/README.md.
+# Train: scripts/train.sh configs/bra__dinov3sp__1024x2048__att__sb.yaml
+seed: 3
+train_file: ${MRAP_SPLITS_DIR}/train.csv
+val_file: ${MRAP_SPLITS_DIR}/val.csv
+data_pair:
+  full_mammo:
+    value: ${MRAP_IMAGES_DIR}/images
+  full_mask:
+    value: ${MRAP_IMAGES_DIR}/masks
+model_name: DUAL_VIEW_DINOV3_SMALL_PLUS
+grayscale_input: true
+dropout_rate: 0.65
+fusion_method: concat
+epochs: 100
+batch_size: 32
+learning_rate: 5.0e-05
+weight_decay: 0.01
+max_grad_norm: 1
+warmup_epochs: 5
+eta_min_config: 1.0e-06
+loss_criterion: CrossEntropyLoss
+label_smoothing: 0.1
+alpha_att: 20
+use_imagenet_mean_std: true  # false = set mean / std below, computed on your training images
+img_size: 0  # 0 = the size of your images (H, W multiples of 16); or N, or [H, W]
+# mean: [m]  # one value for grayscale input, [0, 1] scale
+# std: [s]
+balance_strategy: smart_batch
+factor: 0.8
+horizontal_flip: true
+horizontal_flip_prob: 0.5
+vertical_flip: true
+vertical_flip_prob: 0.5
+random_rotation: true
+random_rotation_prob: 0.5
+rotation_limit: 20
+random_resized_crop: true
+random_resized_crop_prob: 0.3
+random_resized_crop_scale:
+- 0.8
+- 1.0
+brightness_contrast: true
+brightness_contrast_prob: 0.5
+brightness_limit: 0.2
+contrast_limit: 0.2
+tumor_safe_dropout: true
+tumor_safe_dropout_prob: 0.3
+tumor_safe_dropout_holes: 5
+tumor_safe_dropout_min_ratio: 0.08
+tumor_safe_dropout_max_ratio: 0.15
+affine: true
+affine_prob: 0.1
+blur: true
+blur_prob: 0.1
+blur_limit: 3
+clahe: true
+clahe_prob: 0.5
+clahe_clip_limit: 1
+clahe_tile_grid_size:
+- 8
+- 8
+coarse_dropout: true
+coarse_dropout_prob: 0.1
+max_holes: 3
+max_height: 0.1
+max_width: 0.1
+elastic_transform: true
+elastic_transform_prob: 0.2
+elastic_transform_alpha: 10
+elastic_transform_sigma: 8
+gaussian_noise: true
+gaussian_noise_prob: 0.1
+gaussian_noise_var_limit:
+- 0.002
+- 0.02
+early_stop_metric: auc
+head_hidden_dim: 512
+run_name: bra__dinov3sp__1024x2048__att__sb
+smart_batch_quota_mode: global
+deterministic: true

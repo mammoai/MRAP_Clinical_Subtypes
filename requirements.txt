@@ -1,0 +1,23 @@
+# Versions of the environment the reference runs were trained in (Python 3.11.0,
+# CUDA 12.6). Install PyTorch from the cu126 index:
+#   pip install --index-url https://download.pytorch.org/whl/cu126 torch==2.7.1 torchvision==0.22.1
+#   pip install -r requirements.txt
+torch==2.7.1
+torchvision==0.22.1
+timm==1.0.24
+huggingface-hub==0.35.3
+safetensors==0.5.2
+einops==0.8.1
+albumentations==1.4.21
+opencv-python==4.9.0.80
+numpy==1.26.4
+pandas==2.2.2
+scikit-learn==1.5.1
+scipy==1.13.1
+matplotlib==3.10.0
+seaborn==0.13.2
+pillow==10.4.0
+PyYAML==6.0.2
+umap-learn==0.5.6
+captum==0.8.0
+saliency==0.2.1

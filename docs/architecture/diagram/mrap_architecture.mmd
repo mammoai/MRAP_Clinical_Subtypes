@@ -1,0 +1,53 @@
+%% MRAP — Mammogram Region Attention Pooling: dual-view DINOv3-S+ reference model
+%% Renders on mermaid.live / GitHub. Shapes for the 1024x2048 reference input.
+flowchart LR
+  subgraph IN[" "]
+    CC["CC view<br/>(1, 2048, 1024)"]:::input
+    MLO["MLO view<br/>(1, 2048, 1024)"]:::input
+  end
+  subgraph ENC["Shared DINOv3 ViT-S+/16 — weight-tied (Siamese), 28.5 M"]
+    PE["Grayscale patch embed<br/>Conv2d 1→384, k16 s16"]:::stem
+    VIT["12 × transformer block · RoPE · SwiGLU<br/>tokens (N+5) × 384"]:::backbone
+    PE --> VIT
+  end
+  CC --> PE
+  MLO --> PE
+  VIT -->|"CC tokens"| SC["drop CLS + 4 registers → reshape<br/>384 × 128 × 64"]:::feat
+  VIT -->|"MLO tokens"| SM["drop CLS + 4 registers → reshape<br/>384 × 128 × 64"]:::feat
+  subgraph PA["MRAP head — CC (0.30 M)"]
+    AA["1×1 conv → softmax over space<br/>A (1 × 128 × 64), Σ = 1"] -->|"Σ A·x → 384"| CATA["concat (768)"]
+    MA["global max-pool → 384"] --> CATA
+    CATA --> LA["Linear 768→384"]
+  end
+  subgraph PB["MRAP head — MLO (0.30 M)"]
+    AB["1×1 conv → softmax over space<br/>A (1 × 128 × 64), Σ = 1"] -->|"Σ A·x → 384"| CATB["concat (768)"]
+    MB["global max-pool → 384"] --> CATB
+    CATB --> LB["Linear 768→384"]
+  end
+  SC --> AA
+  SC --> MA
+  SM --> AB
+  SM --> MB
+  LA -->|"e_cc (384)"| FUSE["concat → 768"]:::fuse
+  LB -->|"e_mlo (384)"| FUSE
+  FUSE --> HEAD["Linear 768→512 · LayerNorm · GELU · Dropout 0.65 · Linear 512→3"]:::head
+  HEAD --> SOFT["softmax → Luminal / HER2 / TN"]:::out
+  AA -.->|"read-out"| XCC["Attention map (CC)<br/>upsampled to 2048 × 1024"]:::xai
+  AB -.->|"read-out"| XML["Attention map (MLO)<br/>upsampled to 2048 × 1024"]:::xai
+  RCC["ROI mask (CC)<br/>resized to 128 × 64"]:::train -.->|"training only"| LCC["coverage loss<br/>−log Σ A·M̃"]:::train
+  RML["ROI mask (MLO)<br/>resized to 128 × 64"]:::train -.->|"training only"| LML["coverage loss<br/>−log Σ A·M̃"]:::train
+  AA -.-> LCC
+  AB -.-> LML
+  LCC -.-> TOT["L = L_CE (label smoothing 0.1) + α_att · ½(L_CC + L_MLO), α_att = 20"]:::train
+  LML -.-> TOT
+  SOFT -.-> TOT
+
+  classDef input fill:#EAECEF,stroke:#9AA3AF,color:#111827;
+  classDef stem fill:#DDEBF7,stroke:#6FA8DC,color:#0B3D67;
+  classDef backbone fill:#CBDCF3,stroke:#3B78C3,color:#0B3D67;
+  classDef feat fill:#E7F0FA,stroke:#8FB6DF,color:#0B3D67;
+  classDef fuse fill:#EDE7F6,stroke:#9C82D4,color:#3A2A6B;
+  classDef head fill:#E5F3E8,stroke:#5FAE72,color:#1E5631;
+  classDef out fill:#F3E5EE,stroke:#C06CA0,color:#6B2A56;
+  classDef xai fill:#FBEAEA,stroke:#C0392B,color:#7A1F1F,stroke-dasharray:4 3;
+  classDef train fill:#FFF7E6,stroke:#E8A24A,color:#7A4A10,stroke-dasharray:4 3;

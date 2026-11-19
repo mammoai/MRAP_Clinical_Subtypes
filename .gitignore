@@ -1,0 +1,22 @@
+# data, checkpoints and run outputs are never committed (see data/README.md, models/README.md)
+data/raw/
+data/interim/
+data/processed/
+models/*
+!models/README.md
+runs/
+logs/
+results/ig/
+*.pth
+*.pt
+*.safetensors
+*.bin
+*.ckpt
+*.onnx
+*.h5
+*.npz
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# per-case predictions are patient-level data; never commit them
+*_predictions.csv
