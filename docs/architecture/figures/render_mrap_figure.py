@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """Render figures/mrap_architecture.{png,svg}: (a) dual-view MRAP model, (b) MRAP head,
-(c) training objective."""
+(c) training objective; and figures/mrap_overview.png, panel (a) alone for the repository README."""
 import os
 import matplotlib
 matplotlib.use("Agg")
@@ -53,11 +53,11 @@ def T(b): return (b[0] + b[2] / 2, b[1] + b[3])
 def B(b): return (b[0] + b[2] / 2, b[1])
 
 def panel(letter, x, y, title):
-    ax.text(x, y, letter, fontsize=9, fontweight="bold", va="top", ha="left")
-    ax.text(x + 4.5, y, title, fontsize=7, va="top", ha="left", color="#111827")
+    return (ax.text(x, y, letter, fontsize=9, fontweight="bold", va="top", ha="left"),
+            ax.text(x + 4.5, y, title, fontsize=7, va="top", ha="left", color="#111827"))
 
 # ─────────────────────────── (a) end-to-end model ───────────────────────────
-panel("a", 4, 148, "Dual-view MRAP model (reference input 2048 × 1024 per view)")
+panel_a = panel("a", 4, 148, "Dual-view MRAP model (reference input 2048 × 1024 per view)")
 ya, yb = 122, 100  # CC lane, MLO lane centres
 ym = (ya + yb) / 2
 cc = box(4, ya - 5, 20, 10, "CC view", "grayscale", "1×2048×1024")
@@ -119,3 +119,12 @@ for ext in ("png", "svg"):
     fig.savefig(os.path.join(HERE, f"mrap_architecture.{ext}"), dpi=300, facecolor="white",
                 metadata={"Date": None} if ext == "svg" else None)
 print("saved", os.path.join(HERE, "mrap_architecture.png"))
+
+# README overview: panel (a) and its legend line, without the panel letter and title
+for t in panel_a:
+    t.set_visible(False)
+OY0, OY1 = 80, 139
+ax.set_ylim(OY0, OY1)
+fig.set_size_inches(W_MM * MM, (OY1 - OY0) * MM)
+fig.savefig(os.path.join(HERE, "mrap_overview.png"), dpi=300, facecolor="white")
+print("saved", os.path.join(HERE, "mrap_overview.png"))

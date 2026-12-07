@@ -1,16 +1,38 @@
-# MRAP_Clinical_Subtypes
+<div align="center">
 
-**MRAP** (Mammogram Region Attention Pooling): lesion-supervised attention pooling for breast cancer
-clinical subtype classification from digital mammograms.
+# MRAP: Mammogram Region Attention Pooling
+
+**Lesion-supervised attention pooling for breast cancer clinical subtype classification from digital mammograms**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)](environment.yml)
+[![PyTorch 2.7.1](https://img.shields.io/badge/PyTorch-2.7.1-EE4C2C?logo=pytorch&logoColor=white)](requirements.txt)
+[![Cite](https://img.shields.io/badge/Cite-CITATION.cff-8A2BE2)](#citation)
+
+<img src="docs/architecture/figures/mrap_overview.png" width="100%"
+     alt="Dual-view MRAP model: the CC and MLO mammograms pass through one shared DINOv3 backbone, each view is pooled by its own MRAP head, and a classifier predicts Luminal, HER2-enriched or triple-negative">
+
+<sub>Dual-view MRAP model with the DINOv3-S+ backbone. Full description in
+<a href="docs/architecture/ARCHITECTURE.md">ARCHITECTURE.md</a>.</sub>
+
+</div>
 
 This repository accompanies the study *Lesion-supervised attention pooling improves mammographic
 classification of breast cancer clinical subtypes in a multicenter evaluation*.
 
-## Approach
+## Highlights
 
-MRAP uses lesion regions of interest (ROI masks) to supervise attention during training through a
-coverage loss. At inference, the model processes whole mammograms without requiring lesion masks or
-manually defined lesion crops.
+* **Masks for training only.** Lesion masks (ROIs) supervise the attention through a coverage loss
+  during training. At inference the model reads two whole mammograms, with no masks or lesion crops.
+* **Dual-view.** The CC and MLO views share one backbone; each view has its own MRAP head
+  (attention pooling ⊕ global max pooling).
+* **Two backbones.** DINOv3 ViT-S+/16 and ConvNeXtV2-Nano, the article's best dual-view models.
+* **Built-in explanations.** Attention maps from the MRAP heads and Integrated Gradients, one figure
+  per case.
+* **Reproducible.** Multi-GPU (DDP) training whose reruns are identical bit for bit on the same setup
+  ([REPLICATION.md](docs/REPLICATION.md)).
+
+## Approach
 
 The classification task distinguishes three clinical subtype groups:
 
@@ -22,14 +44,13 @@ The study evaluates single- and dual-view models across five image encoders. Thi
 the training code and Integrated Gradients for the two dual-view (CC + MLO) models, DINOv3-S+ and
 ConvNeXtV2-Nano, each with an MRAP head per view.
 
+Training loss (the only place the ROI masks are used):
+
 ```
-CC  ─┐                    ┌─ MRAP (attention ⊕ max pooling) ─┐
-     ├─ shared backbone ──┤                                  ├─ concat ─ MLP ─ 3 logits
-MLO ─┘                    └─ MRAP (attention ⊕ max pooling) ─┘
 loss = CE(label smoothing 0.1) + α · mean_view( −log Σ attention · ROI mask ),  α = 20
 ```
 
-No data or trained weights are included; the trained weights are available from the authors on request.
+No data or trained weights are included; see [Model weights](#model-weights).
 
 ## Install
 
@@ -107,10 +128,37 @@ docs/               REPLICATION.md (training recipe, bit-for-bit reruns), archit
 data/, models/      data format, checkpoints
 ```
 
+## Citation
+
+If you use this code, please cite the article (the reference will be added here once it is published)
+and the software. GitHub's **Cite this repository** button gives the software citation from
+[CITATION.cff](CITATION.cff); in BibTeX:
+
+```bibtex
+@software{diazresendiz2026mrap,
+  author  = {D{\'i}az Res{\'e}ndiz, Jos{\'e} Luis},
+  title   = {{MRAP}: Mammogram Region Attention Pooling for breast cancer clinical subtype classification},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/mammoai/MRAP_Clinical_Subtypes},
+  license = {MIT}
+}
+```
+
 ## Contact
 
 Jose Luis Diaz Resendiz — jose.luis.diaz.resendiz@ki.se
 
+## Model weights
+
+Trained weights are not included in this repository. They are available from the corresponding author on reasonable request, subject to the ethics approval and data-sharing agreements of the study.
+
+The weights are fine-tuned from third-party pretrained encoders and can only be shared under their licenses:
+- DINOv3 ViT-S+/16: DINOv3 License (a copy is provided with the weights). Built with DINOv3.
+- ConvNeXtV2-Nano: CC-BY-NC 4.0 (non-commercial use only, with attribution).
+
+The code in this repository is released under the MIT license.
+
 ## License
 
-Not yet chosen.
+Released under the [MIT License](LICENSE).

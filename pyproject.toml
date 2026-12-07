@@ -8,7 +8,12 @@ version = "1.0.0"
 description = "Dual-view mammography subtype classification with Mammogram Region Attention Pooling (MRAP)"
 readme = "README.md"
 requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "José Luis Díaz Reséndiz"}]
 # exact versions: requirements.txt / environment.yml
+
+[project.urls]
+Repository = "https://github.com/mammoai/MRAP_Clinical_Subtypes"
 
 [tool.setuptools.packages.find]
 where = ["src"]

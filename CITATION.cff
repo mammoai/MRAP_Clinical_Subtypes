@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "MRAP: Mammogram Region Attention Pooling for breast cancer clinical subtype classification"
+abstract: >-
+  Training code and Integrated Gradients for dual-view (CC + MLO) mammography models that classify
+  breast cancer clinical subtypes (Luminal, HER2-enriched, triple-negative). Lesion masks supervise
+  the attention pooling during training only; inference uses whole mammograms.
+authors:
+  - family-names: "Díaz Reséndiz"
+    given-names: "José Luis"
+    affiliation: "Karolinska Institutet"
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/mammoai/MRAP_Clinical_Subtypes"
+keywords:
+  - mammography
+  - breast cancer
+  - molecular subtypes
+  - attention pooling
+  - explainability
+  - deep learning
