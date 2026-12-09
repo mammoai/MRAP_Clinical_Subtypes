@@ -152,13 +152,18 @@ Jose Luis Diaz Resendiz — jose.luis.diaz.resendiz@ki.se
 ## Model weights
 
 Trained weights are not included in this repository. They are available from the corresponding author on reasonable request, subject to the ethics approval and data-sharing agreements of the study.
-
-The weights are fine-tuned from third-party pretrained encoders and can only be shared under their licenses:
-- DINOv3 ViT-S+/16: DINOv3 License (a copy is provided with the weights). Built with DINOv3.
-- ConvNeXtV2-Nano: CC-BY-NC 4.0 (non-commercial use only, with attribution).
-
-The code in this repository is released under the MIT license.
+The weights are fine-tuned from third-party pretrained encoders and are shared under those encoders' licenses
+(see [License](#license)).
 
 ## License
 
-Released under the [MIT License](LICENSE).
+The code in this repository is released under the [MIT License](LICENSE).
+
+The pretrained encoders, which the code downloads from Hugging Face through timm, and the trained weights
+fine-tuned from them are not covered by the MIT License:
+
+- **DINOv3 ViT-S+/16** (`vit_small_plus_patch16_dinov3.lvd1689m`):
+  [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md). A copy of the
+  license is provided with the trained weights.
+- **ConvNeXtV2-Nano** (`convnextv2_nano.fcmae_ft_in22k_in1k_384`):
+  [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), non-commercial use only, with attribution.
