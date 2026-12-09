@@ -1,6 +1,6 @@
 # Checkpoints
 
-No trained weights are included; they are available from the authors on request.
+No trained weights are included, and they are not shared.
 
 `mrap.train` saves the best-MCC, best-AUC and best-balanced-accuracy checkpoints in
 `$MRAP_RUNS_DIR/<run_name>_<MODEL>/checkpoints/`; `mrap.explain` uses the best-MCC one unless

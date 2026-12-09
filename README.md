@@ -50,7 +50,7 @@ Training loss (the only place the ROI masks are used):
 loss = CE(label smoothing 0.1) + α · mean_view( −log Σ attention · ROI mask ),  α = 20
 ```
 
-No data or trained weights are included; see [Model weights](#model-weights).
+No data or trained weights are included, and the trained weights are not shared.
 
 ## Install
 
@@ -149,21 +149,14 @@ and the software. GitHub's **Cite this repository** button gives the software ci
 
 Jose Luis Diaz Resendiz — jose.luis.diaz.resendiz@ki.se
 
-## Model weights
-
-Trained weights are not included in this repository. They are available from the corresponding author on reasonable request, subject to the ethics approval and data-sharing agreements of the study.
-The weights are fine-tuned from third-party pretrained encoders and are shared under those encoders' licenses
-(see [License](#license)).
-
 ## License
 
 The code in this repository is released under the [MIT License](LICENSE).
 
-The pretrained encoders, which the code downloads from Hugging Face through timm, and the trained weights
-fine-tuned from them are not covered by the MIT License:
+The pretrained encoders, which the code downloads from Hugging Face through timm, are not covered by the
+MIT License; their licenses also apply to models fine-tuned from them:
 
 - **DINOv3 ViT-S+/16** (`vit_small_plus_patch16_dinov3.lvd1689m`):
-  [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md). A copy of the
-  license is provided with the trained weights.
+  [DINOv3 License](https://github.com/facebookresearch/dinov3/blob/main/LICENSE.md).
 - **ConvNeXtV2-Nano** (`convnextv2_nano.fcmae_ft_in22k_in1k_384`):
   [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), non-commercial use only, with attribution.
